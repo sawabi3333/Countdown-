@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Countdown | Ahmed & Walaa 💜</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      font-family: 'Cairo', sans-serif;
+      color: white;
+      background:
+        radial-gradient(circle at top, #75428b, transparent 45%),
+        linear-gradient(135deg, #170c24, #32123f, #180d29);
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      color: #e7b4ff;
+      opacity: 0.6;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      15% {
+        opacity: 0.7;
+      }
+
+      100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 650px;
+      padding: 35px 20px;
+      text-align: center;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 15px 60px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .ring {
+      font-size: 55px;
+      margin-bottom: 5px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.12);
+      }
+    }
+
+    h1 {
+      font-size: clamp(23px, 5vw, 34px);
+      margin: 10px 0;
+      color: #ffe4fa;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      line-height: 1.9;
+      color: #ead7f5;
+    }
+
+    .names {
+      margin: 20px 0;
+      font-size: clamp(30px, 7vw, 44px);
+      font-weight: 800;
+      color: #fff;
+      direction: ltr;
+      text-shadow: 0 0 20px rgba(238, 174, 255, 0.45);
+    }
+
+    .names span {
+      color: #e9a8ff;
+      margin: 0 8px;
+    }
+
+    .date {
+      display: inline-block;
+      margin: 5px 0 25px;
+      padding: 10px 20px;
+      border-radius: 30px;
+      background: rgba(218, 163, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 17px;
+      color: #ffe5fa;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      direction: rtl;
+    }
+
+    .box {
+      min-width: 0;
+      padding: 18px 5px;
+      border-radius: 18px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.16),
+        rgba(255, 255, 255, 0.05)
+      );
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .number {
+      display: block;
+      font-size: clamp(24px, 6vw, 38px);
+      font-weight: 800;
+      color: #ffe0fa;
+      line-height: 1.4;
+    }
+
+    .label {
+      display: block;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #e8d4f4;
+    }
+
+    .love-message {
+      margin-top: 28px;
+      font-size: 16px;
+      line-height: 2;
+      color: #ffe5fa;
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #cdb4dd;
+    }
+
+    .sparkle {
+      color: #ffd5f5;
+    }
+
+    @media (max-width: 380px) {
+      .container {
+        padding: 28px 12px;
+      }
+
+      .countdown {
+        gap: 6px;
+      }
+
+      .box {
+        padding: 14px 3px;
+      }
+
+      .label {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <main class="container">
+
+    <div class="ring">💍</div>
+
+    <h1>حكايتنا الحلوة قربت تبدأ 💜</h1>
+
+    <p class="subtitle">
+      كل يوم بيعدّي بيقرّبنا من أجمل يوم في حياتنا
+    </p>
+
+    <div class="names">
+      Ahmed <span>&</span> Walaa
+    </div>
+
+    <div class="date">
+      ✨ 2 يناير 2027 ✨
+    </div>
+
+    <div class="countdown" aria-label="الوقت المتبقي على الفرح">
+
+      <div class="box">
+        <span class="number" id="days">--</span>
+        <span class="label">يوم 💜</span>
+      </div>
+
+      <div class="box">
+        <span class="number" id="hours">--</span>
+        <span class="label">ساعة</span>
+      </div>
+
+      <div class="box">
+        <span class="number" id="minutes">--</span>
+        <span class="label">دقيقة</span>
+      </div>
+
+      <div class="box">
+        <span class="number" id="seconds">--</span>
+        <span class="label">ثانية</span>
+      </div>
+
+    </div>
+
+    <p class="love-message" id="message">
+      مش مجرد يوم بنستناه، دي بداية عمر كامل مع بعض يا ولاء 💜
+      <br>
+      أول يوم في أجمل حكاية بإذن الله ❤️
+    </p>
+
+    <div class="footer">
+      Made with love <span class="sparkle">💜</span>
+      Ahmed & Walaa
+    </div>
+
+  </main>
+
+  <script>
+    // موعد الفرح: 2 يناير 2027، الساعة 8 مساءً بتوقيت مصر
+    const weddingDate = new Date(
+      "2027-01-02T20:00:00+02:00"
+    ).getTime();
+
+    const daysElement = document.getElementById("days");
+    const hoursElement = document.getElementById("hours");
+    const minutesElement = document.getElementById("minutes");
+    const secondsElement = document.getElementById("seconds");
+    const messageElement = document.getElementById("message");
+
+    function updateCountdown() {
+      const now = Date.now();
+      const difference = weddingDate - now;
+
+      if (difference <= 0) {
+        daysElement.textContent = "💜";
+        hoursElement.textContent = "💍";
+        minutesElement.textContent = "❤️";
+        secondsElement.textContent = "🎉";
+
+        messageElement.innerHTML =
+          "النهارده يوم فرحنا! 💍❤️" +
+          "<br>أجمل بداية لعمرنا مع بعض يا ولاء 💜";
+
+        clearInterval(countdownTimer);
+        return;
+      }
+
+      const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+      );
+
+      const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+      );
+
+      const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+      );
+
+      const seconds = Math.floor(
+        (difference / 1000) % 60
+      );
+
+      daysElement.textContent = days;
+      hoursElement.textContent = String(hours).padStart(2, "0");
+      minutesElement.textContent = String(minutes).padStart(2, "0");
+      secondsElement.textContent = String(seconds).padStart(2, "0");
+    }
+
+    // إنشاء قلوب متحركة في الخلفية
+    const heartsContainer = document.getElementById("hearts");
+
+    for (let i = 0; i < 18; i++) {
+      const heart = document.createElement("div");
+
+      heart.className = "heart";
+      heart.textContent = Math.random() > 0.5 ? "💜" : "♡";
+      heart.style.left = Math.random() * 100 + "%";
+      heart.style.animationDuration = (8 + Math.random() * 12) + "s";
+      heart.style.animationDelay = (Math.random() * 10) + "s";
+      heart.style.fontSize = (14 + Math.random() * 20) + "px";
+
+      heartsContainer.appendChild(heart);
+    }
+
+    updateCountdown();
+
+    const countdownTimer = setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>
